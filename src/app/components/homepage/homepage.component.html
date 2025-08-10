@@ -1,0 +1,21 @@
+
+<div class="bosses">
+  <!-- Debug info -->
+  <div style="background: #f0f0f0; padding: 10px; margin-bottom: 20px;">
+    <h4>Debug Info:</h4>
+    <p>Total bosses: {{ myBosses.length }}</p>
+    <p>First boss (if any): {{ myBosses.length > 0 ? myBosses[0].name : 'No data' }}</p>
+  </div>
+
+  @for (item of myBosses; track item.id) {
+    <div class="boss" style="border: 1px solid #ccc; margin: 10px; padding: 10px;" (click)="navigateToDetail(item.id)">
+      <h3>{{ item.name }}</h3>
+      <img [src]="item.image" [alt]="item.name" style="max-width: 200px;" />
+      <p><strong>Boss ID:</strong> {{ item.id }}</p>
+      <p><strong>Description:</strong> {{ item.description }}</p>
+      <p><strong>Location:</strong> {{ item.location }}</p>
+    </div>
+  }
+</div>
+
+<app-detailpage *ngIf="selectedBossId"></app-detailpage>
